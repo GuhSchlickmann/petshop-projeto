@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c5cbf" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>PET STORE GSM — Agendamento Online</title>
+  <meta name="description"
+    content="Agende banho e tosa para o seu pet com facilidade. PET STORE GSM oferece serviços de qualidade com horários flexíveis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🐾</span>
+        <div>
+          <span class="logo-name">PET STORE GSM</span>
+          <span class="logo-sub">Banho &amp; Tosa Premium</span>
+        </div>
+      </div>
+      <div class="header-badge">Agendamento Online</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Agende o cuidado que seu pet merece</h1>
+      <p>Escolha o serviço, data e horário ideal. Rápido, fácil e seguro.</p>
+      <button class="btn-primary btn-lg" id="hero-start-btn"
+        onclick="document.getElementById('wizard').scrollIntoView({behavior:'smooth'})">
+        ✨ Agendar agora
+      </button>
+    </div>
+    <div class="hero-pets">🐶🐱🐾</div>
+  </section>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-wrapper" id="progress-wrapper">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="steps-labels">
+      <span class="step-label active" data-step="1">Serviço</span>
+      <span class="step-label" data-step="2">Data &amp; Hora</span>
+      <span class="step-label" data-step="3">Seus Dados</span>
+      <span class="step-label" data-step="4">Confirmação</span>
+    </div>
+  </div>
+
+  <!-- WIZARD CONTAINER -->
+  <main class="wizard-container" id="wizard">
+
+    <!-- STEP 1: Service & Dog Size -->
+    <section class="step active" id="step-1">
+      <div class="card">
+        <div class="card-header">
+          <span class="step-badge">Passo 1 de 3</span>
+          <h2>Escolha o serviço</h2>
+          <p class="card-sub">Selecione o porte do seu pet e o serviço desejado</p>
+        </div>
+
+        <div class="card-body">
+          <!-- Dog Size -->
+          <div class="field-group">
+            <label class="field-label">🐕 Porte do Pet</label>
+            <div class="size-grid" id="size-grid">
+              <button class="size-card" data-size="pequeno" id="size-pequeno">
+                <span class="size-icon">🐩</span>
+                <span class="size-name">Pequeno</span>
+                <span class="size-weight">até 7kg</span>
+              </button>
+              <button class="size-card" data-size="medio" id="size-medio">
+                <span class="size-icon">🐕</span>
+                <span class="size-name">Médio</span>
+                <span class="size-weight">8kg – 15kg</span>
+              </button>
+              <button class="size-card" data-size="grande" id="size-grande">
+                <span class="size-icon">🦮</span>
+                <span class="size-name">Grande</span>
+                <span class="size-weight">16kg – 30kg</span>
+              </button>
+              <button class="size-card" data-size="gigante" id="size-gigante">
+                <span class="size-icon">🐕‍🦺</span>
+                <span class="size-name">Gigante</span>
+                <span class="size-weight">acima de 30kg</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Service -->
+          <div class="field-group">
+            <label class="field-label">✂️ Tipo de Serviço</label>
+            <div class="service-grid" id="service-grid">
+              <button class="service-card" data-service="banho" id="service-banho">
+                <span class="service-icon">🛁</span>
+                <span class="service-name">Banho</span>
+                <span class="service-desc">Banho completo com secagem</span>
+                <span class="service-price" id="price-banho">—</span>
+              </button>
+              <button class="service-card" data-service="tosa" id="service-tosa">
+                <span class="service-icon">✂️</span>
+                <span class="service-name">Tosa</span>
+                <span class="service-desc">Tosa higiênica ou padrão</span>
+                <span class="service-price" id="price-tosa">—</span>
+              </button>
+              <button class="service-card featured" data-service="banho_tosa" id="service-banho_tosa">
+                <span class="service-badge-top">⭐ Popular</span>
+                <span class="service-icon">✨</span>
+                <span class="service-name">Banho + Tosa</span>
+                <span class="service-desc">Pacote completo com desconto</span>
+                <span class="service-price" id="price-banho_tosa">—</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="price-summary" id="price-summary" style="display:none">
+            <div class="price-row">
+              <span>Serviço selecionado</span>
+              <span class="price-highlight" id="price-display">R$ —</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div></div>
+          <button class="btn-primary" id="step1-next-footer" onclick="goToStep(2)" disabled>
+            Próximo → Data &amp; Hora
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Date & Time -->
+    <section class="step" id="step-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="step-badge">Passo 2 de 3</span>
+          <h2>Data &amp; Horário</h2>
+          <p class="card-sub">Escolha o melhor dia e horário para você</p>
+        </div>
+
+        <div class="card-body">
+          <!-- Calendar -->
+          <div class="field-group">
+            <label class="field-label">📅 Selecione a Data</label>
+            <div class="calendar-wrapper">
+              <div class="cal-nav">
+                <button class="cal-btn" id="cal-prev" onclick="changeMonth(-1)">&#8592;</button>
+                <span class="cal-title" id="cal-title"></span>
+                <button class="cal-btn" id="cal-next" onclick="changeMonth(1)">&#8594;</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Dom</span><span>Seg</span><span>Ter</span>
+                <span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+          </div>
+
+          <!-- Time Slots -->
+          <div class="field-group" id="time-field" style="display:none">
+            <label class="field-label">⏰ Horários Disponíveis</label>
+            <div class="slot-grid" id="slot-grid"></div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn-secondary" onclick="goToStep(1)">← Voltar</button>
+          <button class="btn-primary" id="step2-next-footer" onclick="goToStep(3)" disabled>
+            Próximo → Seus Dados
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Customer Info -->
+    <section class="step" id="step-3">
+      <div class="card">
+        <div class="card-header">
+          <span class="step-badge">Passo 3 de 3</span>
+          <h2>Seus Dados</h2>
+          <p class="card-sub">Para finalizar o agendamento precisamos de algumas informações</p>
+        </div>
+
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="customer-name">👤 Seu Nome Completo *</label>
+              <input type="text" id="customer-name" placeholder="Ex: João Silva" autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="customer-phone">📱 WhatsApp *</label>
+              <input type="tel" id="customer-phone" placeholder="(47) 9 9999-9999" autocomplete="tel" />
+            </div>
+            <div class="form-field">
+              <label for="pet-name">🐶 Nome do Pet *</label>
+              <input type="text" id="pet-name" placeholder="Ex: Bob" />
+            </div>
+            <div class="form-field">
+              <label for="pet-breed">🦴 Raça (opcional)</label>
+              <input type="text" id="pet-breed" placeholder="Ex: Golden Retriever" />
+            </div>
+            <div class="form-field full-width">
+              <label for="obs">📝 Observações (opcional)</label>
+              <textarea id="obs" rows="3" placeholder="Algo que devemos saber sobre seu pet?"></textarea>
+            </div>
+          </div>
+
+          <!-- Booking Summary -->
+          <div class="summary-box" id="step3-summary"></div>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn-secondary" onclick="goToStep(2)">← Voltar</button>
+          <button class="btn-primary" id="step3-next-footer" onclick="validateStep3()">
+            ✅ Confirmar Agendamento
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Confirmation -->
+    <section class="step" id="step-4">
+      <div class="card confirmation-card">
+        <div class="confirm-icon">✅</div>
+        <h2>Agendamento Confirmado!</h2>
+        <p class="confirm-sub">Seu pet está garantido! Veja abaixo o resumo do agendamento.</p>
+
+        <div class="confirm-details" id="confirm-details"></div>
+
+        <div class="confirm-actions">
+          <button class="btn-whatsapp" id="whatsapp-btn" onclick="sendWhatsApp()">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Enviar confirmação ao proprietário
+          </button>
+          <button class="btn-outline" onclick="newBooking()">
+            ➕ Fazer novo agendamento
+          </button>
+        </div>
+
+        <p class="confirm-note">📲 O proprietário será notificado via WhatsApp assim que o agendamento for confirmado.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING CTA BAR (mobile) -->
+  <div class="floating-cta" id="floating-cta">
+    <button class="btn-secondary" id="float-back" onclick="floatBack()" style="display:none">← Voltar</button>
+    <button class="btn-primary" id="float-next" onclick="floatNext()" disabled>✨ Agendar agora</button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <p>🐾 PET STORE GSM &mdash; Todos os direitos reservados &copy; 2026</p>
+    <p>Desenvolvido com ❤️ para o cuidado do seu pet</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
